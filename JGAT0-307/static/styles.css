@@ -1,0 +1,38 @@
+* { box-sizing: border-box; }
+:root {
+  --bg: #0f172a;
+  --card: #111827;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --primary: #22d3ee;
+}
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  line-height: 1.5;
+}
+.container { max-width: 900px; margin: 0 auto; padding: 1rem; }
+.site-header { text-align: center; padding: 2rem 1rem; }
+.subtitle { color: var(--muted); margin-top: .25rem; }
+.player-card {
+  background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 16px;
+  padding: 1.25rem;
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 1rem;
+  align-items: center;
+}
+.cover { width: 100%; height: 160px; object-fit: cover; border-radius: 12px; }
+.player-controls audio { width: 100%; }
+.progress { display: grid; grid-template-columns: auto 1fr auto; gap: .5rem; align-items: center; margin-top: .5rem; }
+input[type="range"] { width: 100%; }
+.lyrics { margin-top: 2rem; }
+.lyrics h2 { margin-top: 0; }
+.lyrics p { white-space: pre-wrap; margin: .25rem 0; color: var(--text); }
+.site-footer { text-align: center; color: var(--muted); padding: 2rem 1rem; }
+@media (max-width: 640px) { .player-card { grid-template-columns: 1fr; } .cover { height: 220px; } }

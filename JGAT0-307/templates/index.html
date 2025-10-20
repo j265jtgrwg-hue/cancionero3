@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ song.title }} - {{ song.artist }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>{{ song.title }}</h1>
+    <p class="subtitle">{{ song.artist }} • {{ song.album }}</p>
+  </header>
+
+  <main class="container">
+    <section class="player-card">
+      <img class="cover" src="{{ song.cover_url }}" alt="Portada del álbum" />
+      <div class="player-controls">
+        <audio id="audio" controls preload="metadata">
+          <source src="{{ song.audio_url }}" type="audio/mpeg" />
+          Tu navegador no soporta el elemento de audio.
+        </audio>
+        <div class="progress">
+          <span id="currentTime">0:00</span>
+          <input id="seek" type="range" min="0" max="100" value="0" step="0.1" />
+          <span id="duration">0:00</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="lyrics">
+      <h2>Letra</h2>
+      {% if song.lyrics %}
+        {% for line in song.lyrics %}
+          <p>{{ line }}</p>
+        {% endfor %}
+      {% else %}
+        <p>No hay letra disponible.</p>
+      {% endif %}
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Aplicación Flask de ejemplo para una canción. Despliegue en Netlify usando el adaptador de servidor.</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='player.js') }}"></script>
+</body>
+</html>

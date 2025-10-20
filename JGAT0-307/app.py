@@ -1,0 +1,66 @@
+import os
+from flask import Flask, render_template
+
+
+def create_app():
+    app = Flask(__name__)
+
+    @app.route('/')
+    def index():
+        # Datos de ejemplo de una canción. Cambia estos valores por los de tu canción.
+        song = {
+            'title': 'Blinding Lights',
+            'artist': 'the weeknd',
+            'album': 'starboy',
+            'cover_url': 'https://www.pinterest.com/pin/the-weeknd-png--702350504412149003/',
+            'audio_url': 'The weeknd - Blindibg Lights(Oficiial Video).mp3',
+            'lyrics': [
+                'Pista instrumental de ejemplo de SoundHelix.',
+                '',
+                'Yeah
+I've been tryna call
+I've been on my own for long enough
+Maybe you can show me how to love, maybe
+I'm goin' through withdrawals
+You don't even have to do too much
+You can turn me on with just a touch, baby
+I look around and
+Sin City's cold and empty (oh)
+No one's around to judge me (oh)
+I can't see clearly when you're gone
+I said, ooh, I'm blinded by the lights
+No, I can't sleep until I feel your touch
+I said, ooh, I'm drowning in the night
+Oh, when I'm like this, you're the one I trust
+(Hey, hey, hey)
+I'm running out of time
+'Cause I can see the sun light up the sky
+So I hit the road in overdrive, baby, oh
+The city's cold and empty (oh)
+No one's around to judge me (oh)
+I can't see clearly when you're gone
+I said, ooh, I'm blinded by the lights
+No, I can't sleep until I feel your touch
+I said, ooh, I'm drowning in the night
+Oh, when I'm like this, you're the one I trust
+I'm just walking by to let you know (by to let you know)
+I could never say it on the phone (say it on the phone)
+Will never let you go this time (ooh)
+I said, ooh, I'm blinded by the lights
+No, I can't sleep until I feel your touch
+(Hey, hey, hey)
+(Hey, hey, hey)
+I said, ooh, I'm blinded by the lights
+No, I can't sleep until I feel your touch'
+            ]
+        }
+        return render_template('index.html', song=song)
+
+    return app
+
+
+app = create_app()
+
+if __name__ == '__main__':
+    debug = os.environ.get('FLASK_DEBUG', '1') == '1'
+    app.run(host='0.0.0.0', port=int(os.environ.get('PORT', 5000)), debug=debug)
